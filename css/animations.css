@@ -1,0 +1,198 @@
+/* ==========================================================================
+   FORMA — Premium Specialty Coffee Shop
+   animations.css: Motion Design, Line Masks, SVG Leaders & Custom Cursor
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Preloader Overlay
+   -------------------------------------------------------------------------- */
+.preloader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-ivory);
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.8s cubic-bezier(0.77, 0, 0.175, 1), visibility 0.8s;
+  pointer-events: all;
+}
+
+.preloader.loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.preloader-inner {
+  text-align: center;
+  position: relative;
+  max-width: 400px;
+  padding: 20px;
+}
+
+.preloader-monogram {
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  letter-spacing: 0.25em;
+  color: var(--color-espresso);
+  margin-bottom: 24px;
+  animation: breathe-logo 2.5s infinite ease-in-out;
+}
+
+.preloader-bar-wrap {
+  width: 220px;
+  height: 2px;
+  background-color: rgba(85, 55, 43, 0.15);
+  margin: 0 auto 16px auto;
+  border-radius: 2px;
+  overflow: hidden;
+  position: relative;
+}
+
+.preloader-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0%;
+  background-color: var(--color-caramel);
+  transition: width 0.3s ease-out;
+}
+
+.preloader-status {
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-olive);
+  font-weight: 600;
+}
+
+@keyframes breathe-logo {
+  0% { transform: scale(0.98); opacity: 0.85; }
+  50% { transform: scale(1.02); opacity: 1; }
+  100% { transform: scale(0.98); opacity: 0.85; }
+}
+
+/* --------------------------------------------------------------------------
+   2. Custom Editorial Cursor
+   -------------------------------------------------------------------------- */
+.custom-cursor-dot {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 6px;
+  height: 6px;
+  background-color: var(--color-cream);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: transform 0.08s ease-out, background-color 0.25s ease;
+  will-change: transform;
+}
+
+.custom-cursor-ring {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(243, 233, 220, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s cubic-bezier(0.25, 1, 0.5, 1), 
+              width 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+              height 0.3s cubic-bezier(0.25, 1, 0.5, 1), 
+              background-color 0.3s ease, 
+              border-color 0.3s ease;
+  will-change: transform;
+}
+
+/* Cursor hover states */
+.custom-cursor-ring.cursor-hover {
+  width: 62px;
+  height: 62px;
+  border-color: var(--color-caramel);
+  background-color: rgba(193, 138, 88, 0.12);
+}
+
+.custom-cursor-dot.cursor-hover {
+  background-color: var(--color-caramel);
+  transform: translate(-50%, -50%) scale(1.6);
+}
+
+/* On light sections */
+body.on-light-section .custom-cursor-dot {
+  background-color: var(--color-espresso);
+}
+
+body.on-light-section .custom-cursor-ring {
+  border-color: rgba(85, 55, 43, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   3. Line Mask Reveal Mechanism (Sablemoor & Brisa Precision)
+   -------------------------------------------------------------------------- */
+.line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+
+.line > span {
+  display: block;
+  transform: translate3d(0, 118%, 0);
+  transition: transform 380ms var(--ease-camera);
+  will-change: transform;
+}
+
+.caption.is-on .line > span,
+.callout.is-on .line > span,
+.stage-final.is-on .line > span {
+  transform: translate3d(0, 0, 0);
+  transition: transform 720ms var(--ease-text) calc(var(--i, 0) * 80ms + 100ms);
+}
+
+/* --------------------------------------------------------------------------
+   4. SVG Leader Lines & Pulse Keyframes (Sablemoor Masterpiece)
+   -------------------------------------------------------------------------- */
+@keyframes pulse-ring {
+  0% { transform: scale(0.9); opacity: 0.8; }
+  50% { transform: scale(1.45); opacity: 0.2; }
+  100% { transform: scale(0.9); opacity: 0.8; }
+}
+
+@keyframes pulse-dot {
+  0% { transform: scale(0.95); opacity: 0.8; }
+  50% { transform: scale(1.25); opacity: 1; }
+  100% { transform: scale(0.95); opacity: 0.8; }
+}
+
+/* --------------------------------------------------------------------------
+   5. Accessibility & Reduced Motion
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .custom-cursor-dot,
+  .custom-cursor-ring {
+    display: none !important;
+  }
+
+  .ticker-track {
+    animation: none !important;
+  }
+}

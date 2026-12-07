@@ -1,0 +1,1596 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FORMA — Premium Specialty Coffee House & Hearth Pastry Kitchen. A one-page experience in live 3D."
+    />
+    <title>FORMA — Specialty Coffee & Artisan Bakery</title>
+
+    <!-- Google Fonts: Gloock, Instrument Sans, Cormorant Garamond & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Gloock&family=Instrument+Sans:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/sablemoor.css?v=5.5" />
+    <link rel="stylesheet" href="css/style.css?v=6.0" />
+    <link rel="stylesheet" href="css/animations.css?v=4.0" />
+    <link rel="stylesheet" href="css/nav-drawer.css?v=2.0" />
+    <link rel="stylesheet" href="css/responsive.css?v=6.0" />
+
+    <!-- Three.js ES Module Import Map (Sablemoor Standard) -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <!-- ========================================================================
+       PRELOADER OVERLAY
+       ======================================================================== -->
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader-inner">
+        <div class="preloader-monogram">FORMA</div>
+        <div class="preloader-bar-wrap">
+          <div class="preloader-bar"></div>
+        </div>
+        <div class="preloader-status">Warming ceramic surfaces...</div>
+      </div>
+    </div>
+
+    <!-- ========================================================================
+       CUSTOM EDITORIAL CURSOR
+       ======================================================================== -->
+    <div class="custom-cursor-dot" aria-hidden="true"></div>
+    <div class="custom-cursor-ring" aria-hidden="true"></div>
+
+    <!-- Fullscreen Editorial Navigation Drawer -->
+    <div
+      class="mobile-nav-drawer"
+      id="formaNavDrawer"
+      aria-label="Navigation Menu"
+      aria-hidden="true"
+    >
+      <!-- Refined Top Bar -->
+      <header class="drawer-header">
+        <a
+          href="#scene"
+          class="drawer-brand"
+          aria-label="FORMA Specialty Coffee Home"
+        >
+          <svg
+            class="drawer-brand-mark"
+            viewBox="0 0 64 64"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <circle cx="32" cy="32" r="32" fill="currentColor" />
+            <circle cx="30" cy="32" r="17" fill="#FAF8F2" />
+            <circle cx="37.5" cy="28.5" r="15" fill="currentColor" />
+          </svg>
+          <div class="drawer-brand-text">
+            <span class="drawer-brand-name">FORMA</span>
+            <span class="drawer-brand-sub">Speciality Coffee</span>
+          </div>
+        </a>
+
+        <div class="drawer-center-indicator">
+          <span class="indicator-pulse-dot"></span>
+          <span>Navigation Directory // Atelier Index</span>
+        </div>
+
+        <button class="drawer-close-btn" aria-label="Close Navigation">
+          <span class="close-btn-text">Close</span>
+          <span class="close-btn-icon">&times;</span>
+        </button>
+      </header>
+
+      <!-- Main Split-Screen Content -->
+      <div class="drawer-body">
+        <!-- Left Side: Editorial Numbered Navigation Links -->
+        <nav class="drawer-nav-column" aria-label="Primary Navigation">
+          <div class="drawer-nav-links">
+            <a href="#scene" class="drawer-nav-item is-active" data-index="0">
+              <span class="nav-item-num">01</span>
+              <span class="nav-item-sep">—</span>
+              <div class="nav-item-content">
+                <span class="nav-item-title">Home</span>
+                <span class="nav-item-desc"
+                  >The 3D Stage & Bottle Showcase</span
+                >
+              </div>
+              <span class="nav-item-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a
+              href="pages/products.html"
+              class="drawer-nav-item"
+              data-index="1"
+            >
+              <span class="nav-item-num">02</span>
+              <span class="nav-item-sep">—</span>
+              <div class="nav-item-content">
+                <span class="nav-item-title">Shop</span>
+                <span class="nav-item-desc"
+                  >Bottled Cold Brew & Whole Beans</span
+                >
+              </div>
+              <span class="nav-item-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a href="pages/about.html" class="drawer-nav-item" data-index="2">
+              <span class="nav-item-num">03</span>
+              <span class="nav-item-sep">—</span>
+              <div class="nav-item-content">
+                <span class="nav-item-title">About</span>
+                <span class="nav-item-desc"
+                  >Our House Story & Sourcing Ethos</span
+                >
+              </div>
+              <span class="nav-item-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a href="#craftsmanship" class="drawer-nav-item" data-index="3">
+              <span class="nav-item-num">04</span>
+              <span class="nav-item-sep">—</span>
+              <div class="nav-item-content">
+                <span class="nav-item-title">Craftsmanship</span>
+                <span class="nav-item-desc"
+                  >The 5-Stage Roasting & Brewing Ritual</span
+                >
+              </div>
+              <span class="nav-item-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a href="pages/contact.html" class="drawer-nav-item" data-index="4">
+              <span class="nav-item-num">05</span>
+              <span class="nav-item-sep">—</span>
+              <div class="nav-item-content">
+                <span class="nav-item-title">Contact</span>
+                <span class="nav-item-desc"
+                  >Café Atelier, Visit & Inquiries</span
+                >
+              </div>
+              <span class="nav-item-arrow" aria-hidden="true">→</span>
+            </a>
+
+            <a href="pages/faq.html" class="drawer-nav-item" data-index="5">
+              <span class="nav-item-num">06</span>
+              <span class="nav-item-sep">—</span>
+              <div class="nav-item-content">
+                <span class="nav-item-title">FAQ</span>
+                <span class="nav-item-desc"
+                  >Knowledge, Storage & Brew Guides</span
+                >
+              </div>
+              <span class="nav-item-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </nav>
+
+        <!-- Right Side: Interactive Visual Preview Area -->
+        <div class="drawer-preview-column" aria-hidden="true">
+          <div class="drawer-preview-frame">
+            <span class="preview-corner-badge">FORMA ATELIER</span>
+            <div class="preview-stage">
+              <!-- Slide 0: Home -->
+              <div class="preview-slide is-active" data-index="0">
+                <img
+                  src="assets/images/barista_ritual.jpg"
+                  alt="FORMA Cold Coffee Ritual"
+                  class="preview-img"
+                />
+                <div class="preview-overlay">
+                  <span class="caption-tag"
+                    >PROLOGUE // BOTTLED COLD COFFEES</span
+                  >
+                  <p class="caption-title">
+                    Slow extraction, poured over sculpted ice.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Slide 1: Shop -->
+              <div class="preview-slide" data-index="1">
+                <img
+                  src="assets/images/espresso.jpg"
+                  alt="FORMA Coffee Collection"
+                  class="preview-img"
+                />
+                <div class="preview-overlay">
+                  <span class="caption-tag"
+                    >COLLECTION // 330 ML BOTTLES & ROASTS</span
+                  >
+                  <p class="caption-title">
+                    Caramel Latte, Iced Mocha & Spanish Latte.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Slide 2: About -->
+              <div class="preview-slide" data-index="2">
+                <img
+                  src="assets/images/cafe_interior.jpg"
+                  alt="The FORMA Café Interior"
+                  class="preview-img"
+                />
+                <div class="preview-overlay">
+                  <span class="caption-tag"
+                    >THE HOUSE // BELLEVILLE & GREEN</span
+                  >
+                  <p class="caption-title">
+                    Architectural calm, oak joinery and slow mornings.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Slide 3: Craftsmanship -->
+              <div class="preview-slide" data-index="3">
+                <img
+                  src="assets/images/craft_extract.jpg"
+                  alt="Coffee Extraction Ritual"
+                  class="preview-img"
+                />
+                <div class="preview-overlay">
+                  <span class="caption-tag"
+                    >THE RITUAL // 9.0 BAR EXTRACTION</span
+                  >
+                  <p class="caption-title">
+                    Convection drum profiling and micro-aligned burrs.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Slide 4: Contact -->
+              <div class="preview-slide" data-index="4">
+                <img
+                  src="assets/images/bakery_spread.jpg"
+                  alt="The Café Counter & Bakery"
+                  class="preview-img"
+                />
+                <div class="preview-overlay">
+                  <span class="caption-tag">VISIT // COUNTER & HEARTH</span>
+                  <p class="caption-title">
+                    Cardamom buns, wild yeast pastries and warm service.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Slide 5: FAQ -->
+              <div class="preview-slide" data-index="5">
+                <img
+                  src="assets/images/craft_beans.jpg"
+                  alt="Single Origin Coffee Beans"
+                  class="preview-img"
+                />
+                <div class="preview-overlay">
+                  <span class="caption-tag">JOURNAL // BOTANY & WATER</span>
+                  <p class="caption-title">
+                    Everything you need to know about storage and minerals.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <main>
+      <!-- ======================================================================
+         PINNED 3D MULTI-ACT STAGE (AUTHENTIC SABLEMOOR EXPERIENCE FOR FORMA)
+         Four acts over 6.4 screens of scroll:
+           Act 1  0.0–2.4   Three bottles on a ring (Black · Oat Latte · Vanilla Cream)
+           Act 2  2.4–3.6   Black in macro detail with 3 dynamic SVG leader lines
+           Act 3  3.6–5.65  «SLOW.» on the wall, glass slides in, ice drops, coffee & oat milk pour
+           Act 4  5.65–6.4  The three bottles & finished glass on the stone counter + CTA
+         ====================================================================== -->
+      <div class="scene" id="scene">
+        <div class="stage" id="stage" data-state="0" data-act="0">
+          <!-- z0: what a page without WebGL or without the script shows -->
+          <div class="field" data-tone="dark"></div>
+
+          <!-- z1: the bar, the bottles, the ice and the glass: one live WebGL canvas -->
+          <canvas id="gl" aria-hidden="true"></canvas>
+
+          <!-- z2: the interface. It stands still while the bottles move -->
+          <header class="bar">
+            <span class="brand" data-ui data-tone="dark">
+              <svg
+                class="brand-mark"
+                viewBox="0 0 64 64"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <circle cx="32" cy="32" r="32" fill="currentColor" />
+                <circle class="brand-moon" cx="30" cy="32" r="17" />
+                <circle cx="37.5" cy="28.5" r="15" fill="currentColor" />
+              </svg>
+              <span class="brand-text">
+                <span class="brand-name">FORMA</span>
+                <span class="brand-sub">Speciality Coffee</span>
+              </span>
+            </span>
+            <div class="bar-right" data-ui data-tone="dark">
+              <span class="bar-note">Cold Coffee · 330 ml</span>
+              <button
+                class="mobile-menu-toggle bar-hamburger"
+                aria-label="Open Navigation Menu"
+              >
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+                <span class="toggle-line"></span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Act 1: the three drinks -->
+          <div class="captions" data-ui data-tone="dark">
+            <section class="caption is-on" data-state="0">
+              <h1 class="title">
+                <span class="line" style="--i: 1"
+                  ><span>Cold coffees,</span></span
+                >
+                <span class="line" style="--i: 2"><span>bottled.</span></span>
+              </h1>
+              <p class="notes">
+                <span class="line" style="--i: 3"
+                  ><span
+                    >Caramel Latte · Iced Mocha · Iced Spanish Latte</span
+                  ></span
+                >
+              </p>
+            </section>
+            <section class="caption" data-state="1">
+              <h2 class="title">
+                <span class="line" style="--i: 1"
+                  ><span>Caramel Latte</span></span
+                >
+              </h2>
+            </section>
+            <section class="caption" data-state="2">
+              <h2 class="title">
+                <span class="line" style="--i: 1"><span>Iced Mocha</span></span>
+              </h2>
+            </section>
+            <section class="caption" data-state="3">
+              <h2 class="title">
+                <span class="line" style="--i: 1"
+                  ><span>Iced Spanish</span></span
+                >
+                <span class="line" style="--i: 2"><span>Latte</span></span>
+              </h2>
+            </section>
+          </div>
+
+          <nav class="index" data-ui data-tone="dark" aria-label="Drinks">
+            <p class="count" aria-hidden="true">
+              <span class="count-now"
+                ><span class="roll"
+                  ><span>01</span><span>02</span><span>03</span></span
+                ></span
+              >
+              <span class="count-dash">—</span>
+              <span>03</span>
+            </p>
+            <ol class="ticks">
+              <li>
+                <button
+                  type="button"
+                  data-go="0"
+                  aria-label="Caramel Latte"
+                ></button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-go="1"
+                  aria-label="Iced Mocha"
+                ></button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  data-go="2"
+                  aria-label="Iced Spanish Latte"
+                ></button>
+              </li>
+            </ol>
+          </nav>
+
+          <!-- Act 2: one bottle in detail. Three lines, each tied to a place on it -->
+          <section
+            class="detail"
+            data-ui
+            data-tone="dark"
+            aria-label="Caramel Latte, in detail"
+          >
+            <svg class="leaders" aria-hidden="true" focusable="false">
+              <g class="leader" data-n="0">
+                <path pathLength="1" />
+                <circle class="dot" r="3.5" />
+                <circle class="ring" r="9" />
+              </g>
+              <g class="leader" data-n="1">
+                <path pathLength="1" />
+                <circle class="dot" r="3.5" />
+                <circle class="ring" r="9" />
+              </g>
+              <g class="leader" data-n="2">
+                <path pathLength="1" />
+                <circle class="dot" r="3.5" />
+                <circle class="ring" r="9" />
+              </g>
+            </svg>
+            <article class="callout" data-n="0">
+              <h3 class="callout-word">
+                <span class="line" style="--i: 0"
+                  ><span>Steeped 18 hours</span></span
+                >
+              </h3>
+            </article>
+            <article class="callout" data-n="1">
+              <h3 class="callout-word">
+                <span class="line" style="--i: 0"><span>330 ml</span></span>
+              </h3>
+            </article>
+            <article class="callout" data-n="2">
+              <h3 class="callout-word">
+                <span class="line" style="--i: 0"
+                  ><span>No sugar added</span></span
+                >
+              </h3>
+            </article>
+          </section>
+
+          <!-- Act 3: the phrase is painted on the wall of the bar -->
+          <p class="slow">Slow.</p>
+
+          <!-- Act 4: the three together, the glass, the line, the button -->
+          <section class="final" data-ui data-tone="dark">
+            <div class="final-body">
+              <h2 class="final-title">
+                <span class="line" style="--i: 0"
+                  ><span>Cold coffees,</span></span
+                >
+                <span class="line" style="--i: 1"><span>bottled.</span></span>
+              </h2>
+            </div>
+          </section>
+
+          <p class="hint" data-ui data-tone="dark" aria-hidden="true">
+            <span>Scroll</span><i></i>
+          </p>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+         CONTINUOUS EDITORIAL MARQUEE TICKER (Brisa Signature)
+         ====================================================================== -->
+      <div class="ticker-strip" aria-hidden="true">
+        <div class="ticker-track">
+          <div class="ticker-item">
+            <span>100% Direct Trade Single Origin</span
+            ><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-item">
+            <span>1,850m Volcanic Soil Elevation</span
+            ><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-item">
+            <span>48h Artisan Micro-Batch Roasting</span
+            ><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-item">
+            <span>72h Cold-Fermented Sourdough</span
+            ><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-item">
+            <span>Isigny Sainte-Mère Cultured Butter</span
+            ><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-item">
+            <span>9.0 Bar Precision Extraction</span
+            ><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-item">
+            <span>Hand-Glazed Ceramic Stoneware</span
+            ><span class="ticker-dot"></span>
+          </div>
+          <!-- Duplicated track for seamless loop -->
+          <div class="ticker-item">
+            <span>100% Direct Trade Single Origin</span
+            ><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-item">
+            <span>1,850m Volcanic Soil Elevation</span
+            ><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-item">
+            <span>48h Artisan Micro-Batch Roasting</span
+            ><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-item">
+            <span>72h Cold-Fermented Sourdough</span
+            ><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-item">
+            <span>Isigny Sainte-Mère Cultured Butter</span
+            ><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-item">
+            <span>9.0 Bar Precision Extraction</span
+            ><span class="ticker-dot"></span>
+          </div>
+          <div class="ticker-item">
+            <span>Hand-Glazed Ceramic Stoneware</span
+            ><span class="ticker-dot"></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ======================================================================
+         SECTION 01: BRAND INTRODUCTION
+         Headline: "A place to feel at home."
+         ====================================================================== -->
+      <section class="section brand-intro-section" id="brand-intro">
+        <div class="container">
+          <!-- Top Editorial Header -->
+          <div class="intro-header-grid">
+            <div>
+              <div class="eyebrow">01 // Philosophy & Space</div>
+              <h2 class="section-title">
+                A place to <br /><span class="font-italic">feel at home.</span>
+              </h2>
+            </div>
+            <div>
+              <p class="intro-lead-text">
+                We believe specialty coffee should never feel intimidating.
+                FORMA was born from an obsession with single-origin coffees,
+                honest baking methods, and the quiet ritual of taking a pause in
+                an unhurried room.
+              </p>
+            </div>
+          </div>
+
+          <!-- Asymmetrical Editorial Imagery -->
+          <div class="intro-gallery-grid">
+            <div class="gallery-card">
+              <div class="gallery-card-img-wrap card-tall">
+                <img
+                  src="assets/images/cafe_interior.jpg"
+                  alt="FORMA minimalist café interior with warm oak tables and morning sunlight"
+                  loading="lazy"
+                />
+                <div class="card-caption-overlay">
+                  <span class="caption-label">The Dining Room</span>
+                  <h3 class="caption-heading">
+                    Architectural calm, oak joinery and slow mornings.
+                  </h3>
+                </div>
+              </div>
+            </div>
+
+            <div class="gallery-card">
+              <div class="gallery-card-img-wrap card-tall">
+                <img
+                  src="assets/images/barista_ritual.jpg?v=2"
+                  alt="Barista carefully preparing a hand-poured specialty coffee at the counter"
+                  loading="lazy"
+                />
+                <div class="card-caption-overlay">
+                  <span class="caption-label">The Counter</span>
+                  <h3 class="caption-heading">
+                    Dialed in fresh every single morning.
+                  </h3>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Brand Pillars Grid -->
+          <div class="pillars-grid">
+            <div class="pillar-item">
+              <div class="pillar-num">01</div>
+              <h4 class="pillar-title">Direct Trade Micro-Lots</h4>
+              <p class="pillar-desc">
+                We purchase cherries directly from regenerative smallholder
+                farms in Huila, Yirgacheffe, and Antigua at over 2.5× Fair Trade
+                minimums.
+              </p>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-num">02</div>
+              <h4 class="pillar-title">48-Hour Micro-Roasting</h4>
+              <p class="pillar-desc">
+                Small drum batches roasted every Tuesday and Friday to preserve
+                delicate terroir florals, peach sweetness, and silky chocolate
+                acidity.
+              </p>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-num">03</div>
+              <h4 class="pillar-title">Slow Sourdough Lamination</h4>
+              <p class="pillar-desc">
+                72-hour cold-fermented doughs folded with AOP Normandy cultured
+                butter for crisp golden flakiness and an airy honeycomb crumb.
+              </p>
+            </div>
+
+            <div class="pillar-item">
+              <div class="pillar-num">04</div>
+              <h4 class="pillar-title">A Space to Unwind</h4>
+              <p class="pillar-desc">
+                No hurried rush, no cold transactional counters. Soft acoustics,
+                natural linen, warm clay ceramics, and space to think.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+         SECTION 02: SIGNATURE MENU
+         Headline: "Made to be savoured."
+         ====================================================================== -->
+      <section class="section menu-section" id="signature-menu">
+        <div class="container">
+          <div class="menu-header-center">
+            <div class="eyebrow">02 // The Signature Selection</div>
+            <h2 class="section-title">
+              Made to be <span class="font-italic">savoured.</span>
+            </h2>
+            <p class="subtitle" style="margin: 0 auto">
+              Every single item is made by hand from scratch each morning. From
+              9-bar espresso extractions to seventy-two layer laminations.
+            </p>
+          </div>
+
+          <!-- Vanilla JS Category Filters -->
+          <div class="menu-filters">
+            <button class="filter-btn active" data-filter="all">
+              All Items
+            </button>
+            <button class="filter-btn" data-filter="coffee">
+              Specialty Coffee
+            </button>
+            <button class="filter-btn" data-filter="bakery">
+              Artisan Bakery
+            </button>
+            <button class="filter-btn" data-filter="seasonal">
+              Seasonal Drops
+            </button>
+          </div>
+
+          <!-- Product Cards Grid -->
+          <div class="menu-grid">
+            <!-- 1. The Little Espresso -->
+            <article
+              class="product-card"
+              data-category="coffee"
+              data-origin="Finca El Paraíso, Huila, Colombia"
+              data-allergens="None (Pure single-origin espresso)"
+            >
+              <div class="product-img-wrap">
+                <span class="product-category-tag">Coffee</span>
+                <img
+                  src="assets/images/espresso.jpg"
+                  alt="The Little Espresso served in warm cream ceramic"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-body">
+                <div class="product-header-row">
+                  <h3 class="product-name">The Little Espresso</h3>
+                  <span class="product-price">$3.80</span>
+                </div>
+                <p class="product-desc">
+                  Double-shot single-origin Colombia. Dense golden crema with
+                  rounded notes of toasted almond, dark cocoa, and a dried plum
+                  finish.
+                </p>
+                <div class="product-footer-row">
+                  <span class="taste-notes">Almond • Dark Cocoa</span>
+                  <span class="view-details-link">
+                    <span>Details</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 2. Velvet Oat Latte -->
+            <article
+              class="product-card"
+              data-category="coffee"
+              data-origin="House Blend: Colombia & Ethiopia Washed"
+              data-allergens="Gluten-free organic oats (contains no dairy)"
+            >
+              <div class="product-img-wrap">
+                <span class="product-category-tag">Coffee</span>
+                <img
+                  src="assets/images/latte.jpg"
+                  alt="Velvet Oat Latte with silky microfoam latte art"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-body">
+                <div class="product-header-row">
+                  <h3 class="product-name">Velvet Oat Latte</h3>
+                  <span class="product-price">$5.50</span>
+                </div>
+                <p class="product-desc">
+                  Single-origin espresso folded gently into micro-foamed organic
+                  oat milk, lightly infused with whole Madagascan vanilla bean.
+                </p>
+                <div class="product-footer-row">
+                  <span class="taste-notes">Vanilla • Steamed Oat</span>
+                  <span class="view-details-link">
+                    <span>Details</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 3. Butter-Kissed Croissant -->
+            <article
+              class="product-card"
+              data-category="bakery"
+              data-origin="Daily Hearth Bake, Isigny Sainte-Mère Butter"
+              data-allergens="Dairy, Wheat Gluten"
+            >
+              <div class="product-img-wrap">
+                <span class="product-category-tag">Bakery</span>
+                <img
+                  src="assets/images/croissant.jpg"
+                  alt="Golden Butter-Kissed Croissant with flaky honeycomb layers"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-body">
+                <div class="product-header-row">
+                  <h3 class="product-name">Butter-Kissed Croissant</h3>
+                  <span class="product-price">$4.75</span>
+                </div>
+                <p class="product-desc">
+                  72-layer laminated pastry made with French Isigny Sainte-Mère
+                  cultured butter. Shattering exterior shell with a tender
+                  honeycomb crumb.
+                </p>
+                <div class="product-footer-row">
+                  <span class="taste-notes">Cultured Butter • Honey</span>
+                  <span class="view-details-link">
+                    <span>Details</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 4. Midnight Chocolate Cake -->
+            <article
+              class="product-card"
+              data-category="bakery"
+              data-origin="Valrhona Single-Estate Chocolate, Brittany Sea Salt"
+              data-allergens="Eggs, Dairy, Trace Soy"
+            >
+              <div class="product-img-wrap">
+                <span class="product-category-tag">Bakery</span>
+                <img
+                  src="assets/images/chocolate_cake.jpg"
+                  alt="Decadent slice of Midnight Chocolate Cake with sea salt flakes"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-body">
+                <div class="product-header-row">
+                  <h3 class="product-name">Midnight Chocolate Cake</h3>
+                  <span class="product-price">$6.50</span>
+                </div>
+                <p class="product-desc">
+                  Flourless 70% single-estate dark chocolate ganache infused
+                  with FORMA espresso and topped with hand-harvested sea salt
+                  flakes.
+                </p>
+                <div class="product-footer-row">
+                  <span class="taste-notes">70% Ganache • Sea Salt</span>
+                  <span class="view-details-link">
+                    <span>Details</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 5. Cardamom Morning Bun -->
+            <article
+              class="product-card"
+              data-category="seasonal"
+              data-origin="Spiced Scandinavian Brioche, Fresh Green Cardamom"
+              data-allergens="Dairy, Wheat Gluten, Eggs"
+            >
+              <div class="product-img-wrap">
+                <span class="product-category-tag">Seasonal</span>
+                <img
+                  src="assets/images/cardamom_bun.jpg"
+                  alt="Golden twisted Cardamom Morning Bun sprinkled with cane sugar"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-body">
+                <div class="product-header-row">
+                  <h3 class="product-name">Cardamom Morning Bun</h3>
+                  <span class="product-price">$5.25</span>
+                </div>
+                <p class="product-desc">
+                  Slow-risen brioche knotted with freshly ground green cardamom
+                  pods, baked golden and tossed in crunchy raw cane sugar.
+                </p>
+                <div class="product-footer-row">
+                  <span class="taste-notes">Cardamom • Brioche</span>
+                  <span class="view-details-link">
+                    <span>Details</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+
+            <!-- 6. Ethiopian Yirgacheffe Pour-Over -->
+            <article
+              class="product-card"
+              data-category="coffee"
+              data-origin="Gedeo Zone, Yirgacheffe, 2,100m"
+              data-allergens="None (100% Arabica washed pour-over)"
+            >
+              <div class="product-img-wrap">
+                <span class="product-category-tag">Coffee</span>
+                <img
+                  src="assets/images/pourover.jpg"
+                  alt="V60 hand-brewed clarity specialty pour-over"
+                  loading="lazy"
+                />
+              </div>
+              <div class="product-body">
+                <div class="product-header-row">
+                  <h3 class="product-name">Yirgacheffe Pour-Over</h3>
+                  <span class="product-price">$6.00</span>
+                </div>
+                <p class="product-desc">
+                  Single-origin heirloom variety brewed manually through a Hario
+                  V60. Delicate jasmine floral bouquet, bergamot, and sweet
+                  Meyer lemon.
+                </p>
+                <div class="product-footer-row">
+                  <span class="taste-notes">Bergamot • Jasmine</span>
+                  <span class="view-details-link">
+                    <span>Details</span>
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    >
+                      <path d="M5 12h14M12 5l7 7-7 7" />
+                    </svg>
+                  </span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+         SECTION 03: COFFEE CRAFTSMANSHIP (REVAMPED VIEWPORT-FIT STAGE)
+         Headline: "Good coffee is no accident."
+         ====================================================================== -->
+      <section class="section section-dark craft-section" id="craftsmanship">
+        <div class="container craft-inner-wrap">
+          <!-- Compact Split Header -->
+          <div class="craft-header-split">
+            <div class="craft-header-left">
+              <div class="eyebrow">03 // The Roasting & Brewing Ritual</div>
+              <h2 class="section-title">
+                Good coffee is <span class="font-italic">no accident.</span>
+              </h2>
+            </div>
+            <div class="craft-tracker">
+              <div>
+                <span
+                  style="
+                    font-size: 0.72rem;
+                    letter-spacing: 0.16em;
+                    text-transform: uppercase;
+                    color: var(--color-caramel);
+                    font-weight: 700;
+                  "
+                  >STAGE</span
+                >
+                <span class="craft-tracker-num">01</span>
+                <span
+                  style="font-size: 0.95rem; color: rgba(250, 248, 242, 0.4)"
+                  >/ 05</span
+                >
+              </div>
+              <div class="craft-tracker-bar">
+                <div class="craft-tracker-progress"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Viewport-Fit Interactive Stage -->
+          <div class="craft-sequence-container">
+            <!-- Step Navigation List -->
+            <div class="craft-steps-nav">
+              <!-- Stage 1 -->
+              <div class="craft-step-item active" data-step="0">
+                <div class="craft-step-header-row">
+                  <span class="craft-step-number">Stage 01 • Sourcing</span>
+                  <span class="craft-step-dot"></span>
+                </div>
+                <h3 class="craft-step-title">
+                  Hand-Selected High-Altitude Cherries
+                </h3>
+                <p class="craft-step-desc">
+                  Harvested at 1,850m in volcanic mineral soils. Only fully
+                  ripe, hand-picked cherries make the cut.
+                </p>
+              </div>
+
+              <!-- Stage 2 -->
+              <div class="craft-step-item" data-step="1">
+                <div class="craft-step-header-row">
+                  <span class="craft-step-number">Stage 02 • Roasting</span>
+                  <span class="craft-step-dot"></span>
+                </div>
+                <h3 class="craft-step-title">Convection Drum Profiling</h3>
+                <p class="craft-step-desc">
+                  12kg artisan convection batches. Gentle thermal ramp curves
+                  preserve delicate florals and peach sweetness.
+                </p>
+              </div>
+
+              <!-- Stage 3 -->
+              <div class="craft-step-item" data-step="2">
+                <div class="craft-step-header-row">
+                  <span class="craft-step-number">Stage 03 • Grinding</span>
+                  <span class="craft-step-dot"></span>
+                </div>
+                <h3 class="craft-step-title">
+                  Micron-Aligned Burr Calibration
+                </h3>
+                <p class="craft-step-desc">
+                  98mm flat titanium burrs calibrated hourly for unimodal
+                  350-micron extraction uniformity.
+                </p>
+              </div>
+
+              <!-- Stage 4 -->
+              <div class="craft-step-item" data-step="3">
+                <div class="craft-step-header-row">
+                  <span class="craft-step-number">Stage 04 • Extraction</span>
+                  <span class="craft-step-dot"></span>
+                </div>
+                <h3 class="craft-step-title">9.0 Bar Golden Extraction</h3>
+                <p class="craft-step-desc">
+                  Soft mineralized water at 93.5°C dials in an exact 27-second
+                  1:2 golden crema ratio.
+                </p>
+              </div>
+
+              <!-- Stage 5 -->
+              <div class="craft-step-item" data-step="4">
+                <div class="craft-step-header-row">
+                  <span class="craft-step-number"
+                    >Stage 05 • The Final Cup</span
+                  >
+                  <span class="craft-step-dot"></span>
+                </div>
+                <h3 class="craft-step-title">Handcrafted Stoneware Service</h3>
+                <p class="craft-step-desc">
+                  Poured at 64°C in thick hand-glazed stoneware ceramic,
+                  preserving bouquet and velvety crema.
+                </p>
+              </div>
+            </div>
+
+            <!-- Synchronized Visual Card Display -->
+            <div class="craft-visual-display">
+              <img
+                src="assets/images/craft_beans.jpg"
+                alt="Selected green and roasted specialty coffee beans"
+                class="craft-slide-img active"
+                data-slide="0"
+              />
+              <img
+                src="assets/images/craft_roast.jpg"
+                alt="Coffee roasting drum cooling tray"
+                class="craft-slide-img"
+                data-slide="1"
+              />
+              <img
+                src="assets/images/craft_grind.jpg"
+                alt="Precision ground specialty coffee"
+                class="craft-slide-img"
+                data-slide="2"
+              />
+              <img
+                src="assets/images/craft_extract.jpg"
+                alt="Bottomless portafilter golden espresso stream"
+                class="craft-slide-img"
+                data-slide="3"
+              />
+              <img
+                src="assets/images/craft_cup.jpg"
+                alt="Fresh steaming coffee poured into handcrafted ceramic"
+                class="craft-slide-img"
+                data-slide="4"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+         SECTION 04: BAKERY AND DESSERTS
+         Headline: "Save a little room."
+         ====================================================================== -->
+      <section class="section bakery-section" id="bakery">
+        <div class="container">
+          <!-- Compact Editorial Header -->
+          <div class="bakery-header-wrap">
+            <div class="bakery-header-left">
+              <div class="eyebrow">04 // The Hearth Kitchen</div>
+              <h2 class="section-title">
+                Save a little <br /><span class="font-italic">room.</span>
+              </h2>
+            </div>
+            <div>
+              <p class="subtitle">
+                Our pastry chefs arrive four hours before sunrise. Everything is
+                hand-laminated and baked fresh in unhurried rhythm so you always
+                enjoy it warm.
+              </p>
+            </div>
+          </div>
+
+          <!-- 4-Card Editorial Pastry Showcase -->
+          <div class="bakery-cards-grid">
+            <!-- Item 1: Croissant -->
+            <div class="bakery-card-item">
+              <div class="bakery-img-box">
+                <img
+                  src="assets/images/croissant.jpg"
+                  alt="Golden Butter-Kissed Croissant"
+                  loading="lazy"
+                />
+                <span class="bakery-card-tag">Warm at 07:00 AM</span>
+              </div>
+              <div class="bakery-card-info">
+                <h3 class="bakery-card-title">Butter-Kissed Croissant</h3>
+                <div class="bakery-card-price">$4.75</div>
+                <p class="bakery-card-desc">
+                  72-layer honeycomb lamination made with French Isigny
+                  Sainte-Mère cultured butter.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 2: Cardamom Bun -->
+            <div class="bakery-card-item">
+              <div class="bakery-img-box">
+                <img
+                  src="assets/images/cardamom_bun.jpg"
+                  alt="Cardamom Morning Bun"
+                  loading="lazy"
+                />
+                <span class="bakery-card-tag">Fresh Daily</span>
+              </div>
+              <div class="bakery-card-info">
+                <h3 class="bakery-card-title">Cardamom Morning Bun</h3>
+                <div class="bakery-card-price">$5.25</div>
+                <p class="bakery-card-desc">
+                  Slow-risen brioche knotted with crushed organic cardamom pods
+                  and cane crystals.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 3: Burnt Basque Cheesecake -->
+            <div class="bakery-card-item">
+              <div class="bakery-img-box">
+                <img
+                  src="assets/images/dessert_cheesecake.jpg"
+                  alt="Burnt Basque Cheesecake"
+                  loading="lazy"
+                />
+                <span class="bakery-card-tag">Afternoon Bake</span>
+              </div>
+              <div class="bakery-card-info">
+                <h3 class="bakery-card-title">Burnt Basque Cheesecake</h3>
+                <div class="bakery-card-price">$6.50</div>
+                <p class="bakery-card-desc">
+                  Deeply caramelized blistered crust with a silky, molten
+                  Madagascan vanilla center.
+                </p>
+              </div>
+            </div>
+
+            <!-- Item 4: Artisan Morning Spread -->
+            <div class="bakery-card-item">
+              <div class="bakery-img-box">
+                <img
+                  src="assets/images/bakery_spread.jpg"
+                  alt="Artisan morning pastry spread"
+                  loading="lazy"
+                />
+                <span class="bakery-card-tag">100% Organic Flours</span>
+              </div>
+              <div class="bakery-card-info">
+                <h3 class="bakery-card-title">Midnight Chocolate Ganache</h3>
+                <div class="bakery-card-price">$6.50</div>
+                <p class="bakery-card-desc">
+                  Flourless 70% single-estate Valrhona chocolate infused with
+                  espresso and sea salt.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Daily Fresh Bake Schedule Horizontal Ribbon -->
+          <div class="schedule-ribbon">
+            <div class="schedule-step">
+              <span class="schedule-time">07:00 AM • First Bake</span>
+              <h4 class="schedule-title">Morning Lamination</h4>
+              <p class="schedule-desc">
+                Warm Butter Croissants, Pain au Chocolat & Fresh Cardamom Buns
+                straight from the oven.
+              </p>
+            </div>
+            <div class="schedule-step">
+              <span class="schedule-time">11:30 AM • Midday Hearth</span>
+              <h4 class="schedule-title">Galettes & Tarts</h4>
+              <p class="schedule-desc">
+                Almond Frangipane Tarts, Seasonal Berry Galettes & Warm Honey
+                Scones.
+              </p>
+            </div>
+            <div class="schedule-step">
+              <span class="schedule-time">02:30 PM • Afternoon Release</span>
+              <h4 class="schedule-title">Valrhona Cakes & Basque</h4>
+              <p class="schedule-desc">
+                Freshly sliced Midnight Chocolate Cakes, Sea Salt Espresso
+                Brownies & Basque Slices.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+         ATMOSPHERE & EDITORIAL PRESS
+         ====================================================================== -->
+      <section class="section atmosphere-section">
+        <div class="container">
+          <div class="quote-carousel">
+            <div
+              class="eyebrow"
+              style="justify-content: center; margin-bottom: 20px"
+            >
+              Press & Community
+            </div>
+            <blockquote class="quote-text">
+              “A masterclass in restraint, tactile materials and remarkable
+              espresso. FORMA has quietly created the most serene sanctuary in
+              town.”
+            </blockquote>
+            <div class="quote-author">Kinfolk Magazine • Issue 42</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ======================================================================
+         SECTION 05: FINAL CALL TO ACTION (VISIT US)
+         Headline: "Make yourself at home."
+         ====================================================================== -->
+      <section class="section section-dark visit-section" id="visit">
+        <div class="container">
+          <div class="visit-grid">
+            <div>
+              <div class="eyebrow">05 // Warm Hospitality</div>
+              <h2 class="section-title">
+                Make yourself <br /><span class="font-italic">at home.</span>
+              </h2>
+              <p class="subtitle">
+                Whether you need a quiet corner for morning reading, an espresso
+                between meetings, or warm pastries to carry home—we have a seat
+                waiting for you.
+              </p>
+
+              <div class="visit-info-cards">
+                <div class="info-card">
+                  <div class="info-card-title">Opening Hours</div>
+                  <div class="info-card-text">
+                    <strong>Monday – Friday:</strong> 07:00 – 18:00<br />
+                    <strong>Saturday – Sunday:</strong> 08:00 – 18:00<br />
+                    <em>Pastries warm from 07:15 daily</em>
+                  </div>
+                </div>
+
+                <div class="info-card">
+                  <div class="info-card-title">The Neighbourhood</div>
+                  <div class="info-card-text">
+                    42 Rue de Belleville / Green Street<br />
+                    Belleville Quarter, Metro Line 2 & 11<br />
+                    Bicycle parking at our front terrace
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Newsletter & Coffee Club Box -->
+            <div class="visit-action-card">
+              <h3
+                style="
+                  font-family: var(--font-display);
+                  font-size: 2.1rem;
+                  color: var(--color-cream);
+                  margin-bottom: 12px;
+                "
+              >
+                The Morning Bulletin
+              </h3>
+              <p
+                style="
+                  font-size: 0.95rem;
+                  color: rgba(250, 248, 242, 0.75);
+                  line-height: 1.6;
+                "
+              >
+                Join our weekly micro-lot coffee release list. Receive tasting
+                notes, roasting dates, and early invitations to our seasonal
+                cuppings.
+              </p>
+
+              <form class="newsletter-form">
+                <input
+                  type="email"
+                  class="newsletter-input"
+                  placeholder="Your email address..."
+                  required
+                  aria-label="Email address for coffee newsletter"
+                />
+                <button type="submit" class="btn btn-gold">
+                  <span>Subscribe</span>
+                </button>
+              </form>
+
+              <div
+                style="
+                  display: flex;
+                  gap: 16px;
+                  margin-top: 30px;
+                  align-items: center;
+                "
+              >
+                <a
+                  href="#signature-menu"
+                  class="btn btn-secondary"
+                  style="
+                    color: var(--color-cream);
+                    border-color: rgba(250, 248, 242, 0.3);
+                  "
+                >
+                  <span>View Full Menu</span>
+                </a>
+                <span style="font-size: 0.8rem; color: var(--color-caramel)"
+                  >No reservations needed</span
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ========================================================================
+       FOOTER
+       ======================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a href="#scene" class="brand">
+              <span class="brand-text" style="color: var(--color-cream)"
+                >FORMA</span
+              >
+              <span class="brand-sub" style="color: var(--color-caramel)"
+                >Specialty Coffee</span
+              >
+            </a>
+            <p class="footer-brand-desc">
+              An artisanal specialty coffee house and hearth pastry kitchen
+              committed to single-origin regenerative agriculture, slow
+              fermentation, and everyday warmth.
+            </p>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Navigation</div>
+            <div class="footer-links">
+              <a href="#scene" class="footer-link">Home</a>
+              <a href="pages/products.html" class="footer-link"
+                >Shop Collection</a
+              >
+              <a href="pages/about.html" class="footer-link">The House Story</a>
+              <a href="#craftsmanship" class="footer-link">Craftsmanship</a>
+              <a href="pages/contact.html" class="footer-link"
+                >Visit & Contact</a
+              >
+              <a href="pages/faq.html" class="footer-link">Knowledge & FAQ</a>
+            </div>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Coffee Journal</div>
+            <div class="footer-links">
+              <a href="pages/about.html" class="footer-link"
+                >Direct Trade Ethos</a
+              >
+              <a href="pages/product-single.html" class="footer-link"
+                >Huila Harvest Notes</a
+              >
+              <a href="pages/faq.html" class="footer-link"
+                >Home V60 Brew Guide</a
+              >
+              <a href="pages/faq.html" class="footer-link"
+                >Water Mineralization</a
+              >
+            </div>
+          </div>
+
+          <div>
+            <div class="footer-col-title">Legal & Policies</div>
+            <div class="footer-links">
+              <a href="pages/terms.html" class="footer-link"
+                >Terms and Conditions</a
+              >
+              <a href="pages/privacy.html" class="footer-link"
+                >Privacy Policy</a
+              >
+              <a href="pages/returns.html" class="footer-link"
+                >Returns & Refunds</a
+              >
+              <a href="pages/shipping.html" class="footer-link"
+                >Shipping & Delivery</a
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Giant Editorial Monogram Banner -->
+        <div class="footer-big-brand">
+          <div class="footer-giant-word">FORMA</div>
+        </div>
+
+        <div class="footer-bottom">
+          <div>
+            © 2026 FORMA Coffee Co. Handcrafted with reverence for the harvest.
+          </div>
+          <button class="back-to-top-btn" aria-label="Scroll back to top">
+            <span>Back to Top</span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ========================================================================
+       PRODUCT DETAIL MODAL DRAWER
+       ======================================================================== -->
+    <div
+      class="modal-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Product Details Modal"
+    >
+      <div class="modal-card">
+        <button class="modal-close-btn" aria-label="Close details modal">
+          &times;
+        </button>
+        <div class="modal-content-inner">
+          <div
+            style="
+              display: flex;
+              gap: 24px;
+              align-items: flex-start;
+              margin-bottom: 24px;
+              flex-wrap: wrap;
+            "
+          >
+            <div
+              style="
+                width: 140px;
+                height: 140px;
+                border-radius: var(--radius-md);
+                overflow: hidden;
+                flex-shrink: 0;
+                background: #e8e3d8;
+              "
+            >
+              <img
+                src=""
+                alt=""
+                class="modal-img"
+                style="width: 100%; height: 100%; object-fit: cover"
+              />
+            </div>
+            <div style="flex-grow: 1">
+              <span class="modal-category eyebrow" style="margin-bottom: 6px"
+                >Category</span
+              >
+              <h3
+                class="modal-title"
+                style="
+                  font-family: var(--font-display);
+                  font-size: 1.85rem;
+                  color: var(--color-espresso);
+                  line-height: 1.15;
+                  margin-bottom: 6px;
+                "
+              >
+                Product Name
+              </h3>
+              <div
+                class="modal-price"
+                style="
+                  font-size: 1.35rem;
+                  font-weight: 700;
+                  color: var(--color-caramel);
+                "
+              >
+                $0.00
+              </div>
+            </div>
+          </div>
+
+          <p
+            class="modal-desc"
+            style="
+              font-size: 0.95rem;
+              line-height: 1.65;
+              color: rgba(41, 35, 31, 0.85);
+              margin-bottom: 24px;
+            "
+          >
+            Product description goes here.
+          </p>
+
+          <div
+            style="
+              background: var(--color-ivory);
+              border-radius: var(--radius-sm);
+              padding: 18px;
+              margin-bottom: 24px;
+              display: flex;
+              flex-direction: column;
+              gap: 10px;
+              font-size: 0.85rem;
+              border: 1px solid rgba(85, 55, 43, 0.08);
+            "
+          >
+            <div>
+              <strong style="color: var(--color-espresso)"
+                >Origin / Lot:</strong
+              >
+              <span
+                class="modal-origin-val"
+                style="color: rgba(41, 35, 31, 0.75); margin-left: 6px"
+                >Origin</span
+              >
+            </div>
+            <div>
+              <strong style="color: var(--color-espresso)"
+                >Flavor Spectrum:</strong
+              >
+              <span
+                class="modal-notes-val"
+                style="
+                  color: var(--color-caramel);
+                  font-weight: 600;
+                  margin-left: 6px;
+                "
+                >Notes</span
+              >
+            </div>
+            <div>
+              <strong style="color: var(--color-espresso)"
+                >Allergens & Notes:</strong
+              >
+              <span
+                class="modal-allergens-val"
+                style="color: rgba(41, 35, 31, 0.75); margin-left: 6px"
+                >Allergens</span
+              >
+            </div>
+          </div>
+
+          <div style="display: flex; gap: 14px; justify-content: flex-end">
+            <button class="btn btn-primary modal-add-btn">
+              <span>Add to Order Ahead</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GSAP via CDN for scroll choreography -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+    <!-- Textures Pack for live WebGL materials -->
+    <script src="textures.pack.js"></script>
+
+    <!-- Application Modules -->
+    <script src="js/three-scene.js?v=5.0"></script>
+    <script src="js/animations.js?v=5.5"></script>
+    <script src="js/interactions.js?v=5.0"></script>
+    <script src="js/nav-drawer.js?v=2.0"></script>
+    <script src="js/main.js?v=4.0"></script>
+  </body>
+</html>

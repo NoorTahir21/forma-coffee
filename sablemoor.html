@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en" class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <base href="/3d/sablemoor/" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#1b120c" />
+    <title>Sablemoor Cold Brew — cold brew, bottled</title>
+
+    <!--
+      A one-page project in live 3D, outside the site's app (tickets/SC-09.md,
+      docs/scenes-build.md). No build: three.js comes from a CDN through the
+      import map, the page opens from a file and every file of it lies in
+      this folder. The brand is made up; its facts are the ticket's.
+
+      Without the script the page is one tall field of coffee with every word
+      of it in a column: the class no-js on the root, which the script takes off.
+
+      One pinned stage carries four acts; the light of the room changes with each:
+        1  three drinks on a ring             coffee · oat · vanilla
+        2  one bottle in detail, three lines  coffee, a lamp behind the glass
+        3  «SLOW.», ice and the pour          caramel
+        4  the three, the glass, the button   vanilla
+      and a footer after it: the back label of the bottle, on the wall of the bar.
+
+      The place — a plastered wall with a shelf of bottles out of focus, a
+      counter of polished dark stone, the light of a window with blinds — is
+      drawn inside the WebGL scene, not in the markup: glass refracts only what
+      is drawn with it. There is no giant name behind the bottles: the name is
+      on the label and in the bar of the page; the place and the bottle hold
+      the first screen by themselves.
+
+      The surfaces are photographs (textures/*.webp: plaster, stone, two of
+      ice, condensation). Over http they are read as files; a page opened from
+      a file takes the same pictures from textures.pack.js.
+
+      The faces are the brand's own pair: Gloock, the face of the label, for
+      every large word; Instrument Sans for the small type. The studio's face
+      (Onest) is in the studio's corner of the footer alone.
+
+      The page keeps its own pace: when frames come late it draws the place
+      softer, then fewer pixels, and goes back up when there is room.
+
+      Query switches (for checks):
+        ?hud     frames per second, GPU, triangles
+        ?bench   what a frame costs, over the whole score
+        ?auto    the page scrolls itself, there and back
+        ?still   static sections, as with prefers-reduced-motion
+        ?labels  the three label textures, flat
+        ?dpr=1.5 pixels to a point, fixed; ?level=1…7 a step of quality, fixed
+        ?soft=0  the place painted sharp from the start; ?aa=1 edge smoothing on
+        ?textures=pack  the pictures from the pack even over http
+    -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600&family=Onest:wght@600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="scene.css" />
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="scene" id="scene">
+      <div class="stage" id="stage" data-state="0" data-act="0">
+        <!-- z0: what a page without WebGL or without the script shows. The live page paints its place itself. -->
+        <div class="field" data-tone="dark"></div>
+
+        <!-- z1: the bar, the bottles, the ice and the glass: one canvas. -->
+        <canvas id="gl" aria-hidden="true"></canvas>
+
+        <!-- z2: the interface. It stands still while the bottles move. -->
+        <header class="bar">
+          <span class="brand" data-ui data-tone="dark">
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+              <circle cx="32" cy="32" r="32" fill="currentColor" />
+              <circle class="brand-moon" cx="30" cy="32" r="17" />
+              <circle cx="37.5" cy="28.5" r="15" fill="currentColor" />
+            </svg>
+            <span class="brand-text"><span class="brand-name">Sablemoor</span> <span class="brand-kind">Cold Brew</span></span>
+          </span>
+          <span class="bar-note" data-ui data-tone="dark">330 ml bottle</span>
+        </header>
+
+        <!-- Act 1: the three drinks. -->
+        <div class="captions" data-ui data-tone="dark">
+          <section class="caption is-on" data-state="0">
+            <h1 class="title">
+              <span class="line" style="--i: 1"><span>Cold brew,</span></span>
+              <span class="line" style="--i: 2"><span>bottled.</span></span>
+            </h1>
+            <p class="notes"><span class="line" style="--i: 3"><span>Black · Oat Latte · Vanilla Cream</span></span></p>
+          </section>
+          <section class="caption" data-state="1">
+            <h2 class="title"><span class="line" style="--i: 1"><span>Black</span></span></h2>
+          </section>
+          <section class="caption" data-state="2">
+            <h2 class="title"><span class="line" style="--i: 1"><span>Oat Latte</span></span></h2>
+          </section>
+          <section class="caption" data-state="3">
+            <h2 class="title">
+              <span class="line" style="--i: 1"><span>Vanilla</span></span>
+              <span class="line" style="--i: 2"><span>Cream</span></span>
+            </h2>
+          </section>
+        </div>
+
+        <nav class="index" data-ui data-tone="dark" aria-label="Drinks">
+          <p class="count" aria-hidden="true">
+            <span class="count-now"><span class="roll"><span>01</span><span>02</span><span>03</span></span></span>
+            <span class="count-dash">—</span>
+            <span>03</span>
+          </p>
+          <ol class="ticks">
+            <li><button type="button" data-go="0" aria-label="Black"></button></li>
+            <li><button type="button" data-go="1" aria-label="Oat Latte"></button></li>
+            <li><button type="button" data-go="2" aria-label="Vanilla Cream"></button></li>
+          </ol>
+        </nav>
+
+        <!-- Act 2: one bottle in detail. Three lines, each tied to a place on it. -->
+        <section class="detail" data-ui data-tone="dark" aria-label="Black, in detail">
+          <svg class="leaders" aria-hidden="true" focusable="false">
+            <g class="leader" data-n="0"><path pathLength="1" /><circle class="dot" r="3.5" /><circle class="ring" r="9" /></g>
+            <g class="leader" data-n="1"><path pathLength="1" /><circle class="dot" r="3.5" /><circle class="ring" r="9" /></g>
+            <g class="leader" data-n="2"><path pathLength="1" /><circle class="dot" r="3.5" /><circle class="ring" r="9" /></g>
+          </svg>
+          <article class="callout" data-n="0">
+            <h3 class="callout-word"><span class="line" style="--i: 0"><span>Steeped 18 hours</span></span></h3>
+          </article>
+          <article class="callout" data-n="1">
+            <h3 class="callout-word"><span class="line" style="--i: 0"><span>330 ml</span></span></h3>
+          </article>
+          <article class="callout" data-n="2">
+            <h3 class="callout-word"><span class="line" style="--i: 0"><span>No sugar added</span></span></h3>
+          </article>
+        </section>
+
+        <!-- Act 3: the phrase is painted on the wall of the bar; this is the same word for a reader that does not see it. -->
+        <p class="slow">Slow.</p>
+
+        <!-- Act 4: the three together, the glass, the line, the button. -->
+        <section class="final" data-ui data-tone="dark">
+          <div class="final-body">
+            <h2 class="final-title">
+              <span class="line" style="--i: 0"><span>Cold brew,</span></span>
+              <span class="line" style="--i: 1"><span>bottled.</span></span>
+            </h2>
+            <a class="pill" href="/3d/sablemoor#scene">
+              <span>Order a crate</span>
+              <i class="pill-round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg>
+              </i>
+            </a>
+          </div>
+        </section>
+
+        <p class="hint" data-ui data-tone="dark" aria-hidden="true"><span>Scroll</span><i></i></p>
+      </div>
+    </main>
+
+    <footer class="foot" id="foot">
+      <!-- The back label of the bottle, on the wall of the bar: a narrow column, hairlines, small type. -->
+      <div class="back">
+        <svg class="back-mark" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <circle cx="32" cy="32" r="32" fill="#f3e9dc" />
+          <circle cx="30" cy="32" r="17" fill="#c98a4b" />
+          <circle cx="37.5" cy="28.5" r="15" fill="#f3e9dc" />
+        </svg>
+        <p class="back-name">Sablemoor</p>
+        <p class="back-kind">Cold Brew</p>
+        <ul class="back-list">
+          <li>Black</li>
+          <li>Oat Latte</li>
+          <li>Vanilla Cream</li>
+        </ul>
+        <p class="back-text">Cold brew, bottled. Steeped 18 hours. No sugar added.</p>
+        <p class="back-size">330 ml</p>
+      </div>
+      <!-- The studio's corner: its lime, its ink, its name. -->
+      <a class="studio" href="/projects/3d-websites">
+        <span>Site by Lime Duo</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M9 7h8v8" /></svg>
+      </a>
+    </footer>
+
+    <!-- A classic script on purpose: a module script does not load from file://, and import() inside it does. -->
+    <script src="scene.js"></script>
+  </body>
+</html>
